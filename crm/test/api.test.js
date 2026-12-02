@@ -40,6 +40,40 @@ test("telefone brasileiro e valores em reais", () => {
   assert.throws(() => normalizeWhatsapp("123"), /não parece válido/);
 });
 
+test("a função publicada abre a página e grava um orçamento", async () => {
+  const { GET, POST } = require("../server");
+  const page = await GET(new Request("http://127.0.0.1/"));
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /CRM de conversas/);
+
+  const created = await POST(
+    new Request("http://127.0.0.1/api/clients", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: "Lia", whatsapp: "11977776666", note: "Chaveiro de natal" }),
+    }),
+  );
+  assert.equal(created.status, 201);
+  const client = await created.json();
+
+  const quote = await POST(
+    new Request(`http://127.0.0.1/api/clients/${client.id}/quotes`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ title: "Chaveiro", value: "25,00" }),
+    }),
+  );
+  assert.equal(quote.status, 201);
+  const body = await quote.json();
+  assert.equal(body.valueLabel, "R$ 25,00");
+  assert.equal(body.status, "rascunho");
+
+  const listed = await GET(new Request("http://127.0.0.1/api/clients"));
+  const dashboard = await listed.json();
+  assert.equal(dashboard.summary.quotes, 1);
+  assert.equal(dashboard.clients[0].quotes[0].title, "Chaveiro");
+});
+
 test("a interface fala português", () => {
   const html = fs.readFileSync(path.join(__dirname, "../public/index.html"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "../public/app.js"), "utf8");

@@ -137,6 +137,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
 #status:empty { margin: 0; min-height: 0; }
 #status.is-error { color: var(--danger); }
 
+.notice {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff4d6;
+  color: #6a4b00;
+  font-weight: 650;
+}
+
 main {
   width: min(980px, calc(100% - 32px));
   margin: 18px auto 72px;

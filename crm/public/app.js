@@ -49,7 +49,7 @@ async function api(path, options = {}) {
       },
     });
   } catch {
-    throw new Error("Não consegui falar com o CRM. Confira se ele está rodando.");
+    throw new Error("A aba de orçamento não respondeu. Atualize a página e tente de novo.");
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || "Não foi possível concluir.");
@@ -151,8 +151,15 @@ function renderCard(client) {
   );
 }
 
+function storageNotice(storage) {
+  if (!storage || storage.persistent !== false || !storage.message) return null;
+  return h("p", { class: "notice" }, storage.message);
+}
+
 function renderDashboard() {
   main.replaceChildren();
+  const notice = storageNotice(dashboard && dashboard.storage);
+  if (notice) main.append(notice);
   if (!dashboard || dashboard.summary.clients === 0) {
     main.append(
       h(
@@ -478,6 +485,7 @@ function renderDetail(client) {
         "section",
         { class: "panel" },
         h("h2", {}, "Orçamentos"),
+        storageNotice(client.storage),
         h("p", { class: "hint" }, "Título, valor e situação ficam ligados a esta pessoa."),
         quoteForm,
         quotes,

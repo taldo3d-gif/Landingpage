@@ -8,6 +8,10 @@
   },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
+    "build": "node scripts/migrate.mjs",
     "test": "node --disable-warning=ExperimentalWarning --test test/api.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   }
 }

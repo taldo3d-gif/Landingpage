@@ -2,7 +2,7 @@
 
 CRM privado, de uma pessoa só, para o estúdio guardar quem chamou no WhatsApp, o assunto da conversa e os orçamentos ligados a esse cliente.
 
-A landing page do site não muda. O CRM fica nesta pasta e roda na sua máquina. Ele não entra no deploy da Vercel.
+A landing page do site não muda. Na sua máquina o CRM guarda os dados em `crm/data/taldo.sqlite`. No endereço publicado, os clientes e orçamentos ficam no banco do aplicativo.
 
 ## O que faz
 
@@ -41,4 +41,4 @@ npm test
 
 - Vários usuários, login ou permissões.
 - API oficial do WhatsApp Business, envio automático ou histórico da conversa.
-- Publicação na internet. O app é local; a landing continua sendo o único site público.
+- Site público. A landing continua sendo a única página aberta; o CRM fica numa conta privada.
