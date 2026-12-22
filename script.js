@@ -259,10 +259,6 @@
       }
     }
 
-    function isPromoPopupOpen() {
-      return Boolean(promoPopup && !promoPopup.hidden);
-    }
-
     function hideDoubtBubble(markAsSeen) {
       if (doubtTimerId !== null) {
         window.clearTimeout(doubtTimerId);
@@ -277,7 +273,7 @@
     }
 
     function showDoubtBubble() {
-      if (wasDoubtDismissed() || isPromoPopupOpen() || !doubtBubble.hidden) {
+      if (wasDoubtDismissed() || !doubtBubble.hidden) {
         return;
       }
 
@@ -295,14 +291,6 @@
 
     function syncDoubtBubbleVisibility() {
       if (wasDoubtDismissed() || !doubtReady) {
-        return;
-      }
-
-      if (isPromoPopupOpen()) {
-        if (!doubtBubble.hidden) {
-          doubtBubble.hidden = true;
-          doubtBubble.setAttribute("aria-hidden", "true");
-        }
         return;
       }
 
